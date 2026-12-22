@@ -395,12 +395,13 @@ def classify(
 
         # Symmetry takes precedence over axis only when bilateral matching adds
         # information beyond common direction.
-        if (
+        axis_precedence = (
             "Approximate Symmetry" in eligible
             and "Axis-Guided Layout" in eligible
             and eligible["Approximate Symmetry"]
             < eligible["Axis-Guided Layout"] + 0.035
-        ):
+        )
+        if axis_precedence:
             best_label = "Axis-Guided Layout"
             best_score = eligible[best_label]
             other = [score for label, score in ordered if label != best_label]
@@ -408,10 +409,12 @@ def classify(
 
         margin = best_score - second_score
         confidence = int(np.clip(round(3 + 5 * max(0.0, margin)), 3, 5))
-        note = (
-            f"Selected by the highest eligible morphology score "
-            f"({best_score:.3f}); decision margin={margin:.3f}."
+        reason = (
+            "Selected by the axis precedence rule"
+            if axis_precedence and ordered[0][0] != best_label
+            else "Selected by the highest eligible morphology score"
         )
+        note = f"{reason} ({best_score:.3f}); decision margin={margin:.3f}."
         return outcome(
             best_label, "Yes", confidence, scores, descriptors, note
         )

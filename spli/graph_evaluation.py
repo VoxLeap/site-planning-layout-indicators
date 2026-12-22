@@ -19,6 +19,8 @@ from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import train_test_split
 from sklearn.neighbors import NearestNeighbors
 
+from .baselines import majority_predictions
+
 SEED = 42
 random.seed(SEED)
 np.random.seed(SEED)
@@ -226,19 +228,8 @@ def train_rgcn(data, train_mask, val_mask, lr=1e-2, weight_decay=5e-4, max_epoch
 
 
 def rule_based_predict(morphology_gdf, label_col="category"):
-    """
-    Simplified rule-based baseline:
-    predict the majority known class for all buildings.
-    """
-    known = morphology_gdf["__y__"].values
-    known = known[known >= 0]
-
-    if len(known) == 0:
-        raise ValueError("No labeled buildings found for rule-based baseline.")
-
-    majority_class = int(pd.Series(known).value_counts().idxmax())
-    pred = np.full(len(morphology_gdf), majority_class, dtype=np.int64)
-    return pred
+    """Reproduce the published baseline using all observed labels."""
+    return majority_predictions(morphology_gdf["__y__"].values)
 
 
 def run_evaluation(
@@ -364,6 +355,12 @@ def run_evaluation(
             y_raw, pred_rule, label_mask=test_mask.numpy()
         )
 
+        # Additional comparison only: no validation or test labels in the vote.
+        train_majority = majority_predictions(y_raw, train_idx)
+        train_acc, train_macro, train_weighted = compute_metrics(
+            y_raw, train_majority, label_mask=test_mask.numpy()
+        )
+
         # ---- MLP baseline ----
         pred_mlp = train_mlp(
             x=x,
@@ -399,6 +396,9 @@ def run_evaluation(
             "rule_acc": rule_acc,
             "rule_macro_f1": rule_macro,
             "rule_weighted_f1": rule_weighted,
+            "train_majority_acc": train_acc,
+            "train_majority_macro_f1": train_macro,
+            "train_majority_weighted_f1": train_weighted,
             "mlp_acc": mlp_acc,
             "mlp_macro_f1": mlp_macro,
             "mlp_weighted_f1": mlp_weighted,
@@ -426,6 +426,7 @@ def run_evaluation(
     summary = {}
     metric_keys = [
         "rule_acc", "rule_macro_f1", "rule_weighted_f1",
+        "train_majority_acc", "train_majority_macro_f1", "train_majority_weighted_f1",
         "mlp_acc", "mlp_macro_f1", "mlp_weighted_f1",
         "rgcn_acc", "rgcn_macro_f1", "rgcn_weighted_f1"
     ]

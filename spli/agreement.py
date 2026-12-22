@@ -10,10 +10,12 @@ import pandas as pd
 from .layout import DESCRIPTORS
 
 
-def normalize_label(value: object) -> str:
+def normalize_label(value: object) -> str | None:
     if pd.isna(value):
-        return ""
+        return None
     text = " ".join(str(value).strip().split())
+    if not text:
+        return None
     key = text.casefold()
     aliases = {
         "absolute symmetry": "Absolute Symmetry",
@@ -107,25 +109,37 @@ def metric_record(name: str, left: pd.Series, right: pd.Series) -> dict[str, obj
     }
 
 
-def hierarchy(label: str) -> str:
+def hierarchy(label: str | None) -> str | None:
+    if pd.isna(label):
+        return None
     if label == "Insufficient Evidence / Unclear":
         return "Insufficient/Unclear"
     if label == "Composite/Irregular Layout":
         return "Composite/Irregular"
-    if label:
-        return "Canonical"
-    return ""
+    return "Canonical"
+
+
+def consensus_rows(frame: pd.DataFrame, field: str) -> pd.DataFrame:
+    """Consensus requires two observed, equal ratings, never two missing ones."""
+    left, right = f"{field}_architect", f"{field}_planner"
+    complete = frame.dropna(subset=[left, right])
+    return complete.loc[complete[left].eq(complete[right])].copy()
 
 
 def validate_pairs(paired: pd.DataFrame):
     """Compute the paper's metrics from a permitted, paired coding table."""
     if paired["case_id"].isna().any() or paired["case_id"].duplicated().any():
         raise ValueError("Expected one row for each unique case ID.")
-    if paired["visible_mass_count"].isna().any():
-        raise ValueError("Each coding case needs a visible mass count.")
+    counts = pd.to_numeric(paired["visible_mass_count"], errors="coerce")
+    if counts.isna().any() or not (counts.ge(0) & counts.mod(1).eq(0)).all():
+        raise ValueError("Visible mass counts must be nonnegative integers.")
     paired = paired.copy()
     paired["algorithm_primary_label"] = paired["algorithm_primary_label"].map(normalize_label)
-    eligible = paired.loc[paired["visible_mass_count"].ne(1)].copy()
+    eligible = paired.loc[counts.ge(2)].copy()
+    for coder in ("architect", "planner"):
+        field = f"evidence_sufficient_{coder}"
+        blank = eligible[field].astype("string").str.strip().eq("").fillna(False)
+        eligible[field] = eligible[field].mask(blank)
     eligible["primary_label_architect"] = eligible[
         "primary_label_architect"
     ].map(normalize_label)
@@ -204,9 +218,7 @@ def validate_pairs(paired: pd.DataFrame):
         )
     )
 
-    exact_consensus = eligible[
-        eligible["primary_label_architect"].eq(eligible["primary_label_planner"])
-    ].copy()
+    exact_consensus = consensus_rows(eligible, "primary_label")
     exact_consensus["expert_consensus_primary"] = exact_consensus[
         "primary_label_architect"
     ]
@@ -218,9 +230,7 @@ def validate_pairs(paired: pd.DataFrame):
         )
     )
 
-    hierarchy_consensus = eligible[
-        eligible["hierarchy_architect"].eq(eligible["hierarchy_planner"])
-    ].copy()
+    hierarchy_consensus = consensus_rows(eligible, "hierarchy")
     hierarchy_consensus["expert_consensus_hierarchy"] = hierarchy_consensus[
         "hierarchy_architect"
     ]

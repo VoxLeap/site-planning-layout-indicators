@@ -1,27 +1,33 @@
 # Site Planning Layout Indicators (SPLI)
 
-Research code accompanying Qian Cao, Jielin Chen, Junchao Zhao and Rudi Stouffs,
+Research code accompanying Qian Cao, Jielin Chen, Junchao Zhao and Rudi Stouffs (2027),
 “From heuristics to data: A parcel-level representation of site planning layouts
 from multimodal urban evidence,” *Computers, Environment and Urban Systems*,
 131, 102530. [Article and DOI](https://doi.org/10.1016/j.compenvurbsys.2026.102530).
 
-**Noncommercial research only.** See the [SPLI Noncommercial Research
-License](LICENSE) for the terms of use and redistribution.
-
 SPLI organizes evidence on building form and function, spatial organization,
 functional diversity, accessibility, and development intensity at the parcel scale.
-The commands below reproduce specific computational steps in the paper. See
-[the input contract](docs/inputs.md) for dependencies on prepared research data
-and [the reproduction record](docs/reproduction.md) for the comparison targets.
+
+**Code and synthetic examples only.** This repository does not distribute
+the original or derived study datasets, individual expert ratings or trained
+models. The examples demonstrate the methods; reproducing the paper's numerical
+results requires separately obtained study inputs.
+
+[Input specifications](docs/inputs.md) · [Reproduction record](docs/reproduction.md) ·
+[Release notes](CHANGELOG.md) · [Noncommercial research license](LICENSE)
 
 ## Install and run the public example
 
-Clone or download this repository and run the following from its root with Python 3.12.
-The example is synthetic and can run offline once dependencies are installed.
+From the repository root, create a virtual environment with Python 3.12:
+
+| Shell | Create | Activate |
+| --- | --- | --- |
+| Windows PowerShell | `py -3.12 -m venv .venv` | `.\.venv\Scripts\Activate.ps1` |
+| macOS / Linux | `python3.12 -m venv .venv` | `source .venv/bin/activate` |
+
+Then run the commands below. The example works offline after installation.
 
 ```sh
-python -m venv .venv
-# Activate .venv for your shell before continuing.
 python -m pip install .
 python -m spli --help
 python -m spli layout --buildings examples/buildings.geojson --scope synthetic --output outputs/example
@@ -29,7 +35,12 @@ python -m spli robustness --features outputs/example/features.csv --assignments 
 python -m unittest discover -s tests -v
 ```
 
-## Reproduce paper results with the corresponding inputs
+Check `outputs/example/assignments.csv`: the two separate footprints in
+`demo-a` yield **Approximate Symmetry**. The overlapping footprints in
+`demo-b` merge into one visible mass and yield **Insufficient Evidence / Unclear**.
+The robustness table has five rows; the zero-shift agreement should be 1.0.
+
+## Analysis commands
 
 | Command | Starts from | Produces |
 | --- | --- | --- |
@@ -38,9 +49,11 @@ python -m unittest discover -s tests -v
 | `transition` | Original Queenstown sample ledger and new layout assignments | Label transition table and overall distribution |
 | `context` | Frozen parcel indicator CSV and layout assignments | Permutation chi-square, Kruskal–Wallis, effect sizes and Holm-adjusted p-values |
 | `agreement` | Permissioned table of paired professional codes | Agreement, Cohen’s κ, paired bootstrap intervals and algorithm–consensus confusion table |
-| `graph` | Prepared building-morphology layer with observed function labels | Five repeated within-dataset evaluations of the graph model and baselines |
+| `graph` | Prepared building-morphology layer with observed function labels | Five within-dataset evaluations, including the archived and training-only majority baselines |
 
-Examples with the file names and column conventions used in the study:
+The following commands are templates for prepared inputs. The `inputs/`
+directory is deliberately absent. See [input specifications](docs/inputs.md)
+for the required fields before substituting your own files.
 
 ```sh
 python -m spli layout --buildings inputs/queenstown-buildings.geojson --id-column MasterPlan_Name --area-column Foot_area --minimum-area 50 --sample-ledger inputs/parcel_sample_ledger.csv --scope internal_queenstown --output outputs/queenstown
@@ -73,11 +86,10 @@ weights and radius supplied by the caller.
 
 ## Data access and citation
 
-This code package includes synthetic geometry for the smoke test. Access to the
-empirical inputs depends on their source licences and permissions. The article's
-data availability statement governs access to the study data. Consult the
-corresponding author for material that is absent from the public deposit and for
-permission to share any restricted input.
+For study data enquiries, see the [article's data availability statement](https://doi.org/10.1016/j.compenvurbsys.2026.102530)
+and contact the corresponding author. Third-party data remain subject to
+their providers' licences and permissions. The software license does not
+authorize redistribution of those data.
 
 Please cite the article when using the methods or study results. The included
 `CITATION.cff` records the article and software metadata.
