@@ -216,3 +216,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# SPLI: keep research inputs, generated results and local configuration private.
+inputs/
+outputs/
+private/
+.env.*
