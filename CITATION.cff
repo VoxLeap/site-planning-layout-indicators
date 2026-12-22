@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "Please cite the article if you use these methods or the study results."
+title: "Site Planning Layout Indicators (SPLI) research code"
+type: software
+version: 1.0.0
+license-url: "https://github.com/VoxLeap/site-planning-layout-indicators/blob/main/LICENSE"
+repository-code: "https://github.com/VoxLeap/site-planning-layout-indicators"
+authors:
+  - family-names: Cao
+    given-names: Qian
+  - family-names: Chen
+    given-names: Jielin
+  - family-names: Zhao
+    given-names: Junchao
+  - family-names: Stouffs
+    given-names: Rudi
+preferred-citation:
+  type: article
+  title: "From heuristics to data: A parcel-level representation of site planning layouts from multimodal urban evidence"
+  authors:
+    - family-names: Cao
+      given-names: Qian
+    - family-names: Chen
+      given-names: Jielin
+    - family-names: Zhao
+      given-names: Junchao
+    - family-names: Stouffs
+      given-names: Rudi
+  journal: "Computers, Environment and Urban Systems"
+  volume: 131
+  year: 2027
+  doi: "10.1016/j.compenvurbsys.2026.102530"

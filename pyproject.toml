@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spli-research"
+version = "1.0.0"
+description = "Reproduction code for Site Planning Layout Indicators"
+readme = "README.md"
+license = "LicenseRef-SPLI-Noncommercial-Research-1.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "geopandas==1.0.1",
+    "numpy==1.26.4",
+    "pandas==2.2.3",
+    "pyogrio==0.10.0",
+    "pyproj==3.6.1",
+    "scipy==1.13.1",
+    "shapely==2.0.5",
+]
+
+[project.optional-dependencies]
+graph = ["scikit-learn==1.5.1", "torch==2.6.0", "torch-geometric==2.7.0"]
+
+[project.urls]
+Article = "https://doi.org/10.1016/j.compenvurbsys.2026.102530"
+Repository = "https://github.com/VoxLeap/site-planning-layout-indicators"
+
+[tool.setuptools]
+packages = ["spli"]
