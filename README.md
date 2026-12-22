@@ -8,10 +8,11 @@ from multimodal urban evidence,” *Computers, Environment and Urban Systems*,
 SPLI organizes evidence on building form and function, spatial organization,
 functional diversity, accessibility, and development intensity at the parcel scale.
 
-**Code and synthetic examples only.** This repository does not distribute
-the original or derived study datasets, individual expert ratings or trained
-models. The examples demonstrate the methods; reproducing the paper's numerical
-results requires separately obtained study inputs.
+**Available here:** a synthetic geometry example and a [Dover research
+sample](examples/dover/README.md) with 17 parcel records from one Queenstown
+subzone. The sample contains rounded indicators and layout features, not
+source maps. The full study datasets, expert ratings and trained models
+are not distributed here.
 
 [Input specifications](docs/inputs.md) · [Reproduction record](docs/reproduction.md) ·
 [Release notes](CHANGELOG.md) · [Noncommercial research license](LICENSE)
@@ -39,6 +40,19 @@ Check `outputs/example/assignments.csv`: the two separate footprints in
 `demo-a` yield **Approximate Symmetry**. The overlapping footprints in
 `demo-b` merge into one visible mass and yield **Insufficient Evidence / Unclear**.
 The robustness table has five rows; the zero-shift agreement should be 1.0.
+
+## Reproduce the Dover classification
+
+After installation, run this command from the repository root:
+
+```sh
+python -m examples.dover.check
+```
+
+The script checks all 17 labels and reports five threshold shifts.
+It starts from derived features. It does not reconstruct building footprints
+or replicate comparisons across planning areas. See the [data dictionary and
+expected results](examples/dover/README.md).
 
 ## Analysis commands
 

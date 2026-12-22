@@ -1,0 +1,448 @@
+{
+  "subzone": "Dover",
+  "study_doi": "10.1016/j.compenvurbsys.2026.102530",
+  "records": [
+    {
+      "sample_id": "DVR-01",
+      "features": {
+        "n_components": 2,
+        "symmetry": 1,
+        "axis_strength": 1,
+        "orientation_consistency": 0.8906,
+        "uniformity": 0.3638,
+        "enclosure": 0,
+        "cluster_strength": 0,
+        "dispersion": 0.1587,
+        "area_cv": 0.7452,
+        "spacing_cv": 0,
+        "angular_coverage": 0,
+        "central_void": 0
+      },
+      "indicators": {
+        "simpson_index": 0.063,
+        "far": 1.287,
+        "bcr": 0.284,
+        "espi": 2.064,
+        "tnrr": 0
+      },
+      "primary_label": "Insufficient Evidence / Unclear",
+      "evidence_sufficient": "No"
+    },
+    {
+      "sample_id": "DVR-02",
+      "features": {
+        "n_components": 2,
+        "symmetry": 1,
+        "axis_strength": 1,
+        "orientation_consistency": 0.9994,
+        "uniformity": 0.7317,
+        "enclosure": 0,
+        "cluster_strength": 0,
+        "dispersion": 0.3136,
+        "area_cv": 0.2496,
+        "spacing_cv": 0,
+        "angular_coverage": 0,
+        "central_void": 0
+      },
+      "indicators": {
+        "simpson_index": 0.324,
+        "far": 4.26,
+        "bcr": 0.212,
+        "espi": 1.056,
+        "tnrr": 0
+      },
+      "primary_label": "Approximate Symmetry",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-03",
+      "features": {
+        "n_components": 3,
+        "symmetry": 0.9163,
+        "axis_strength": 0.9992,
+        "orientation_consistency": 0.442,
+        "uniformity": 0.3081,
+        "enclosure": 0.1657,
+        "cluster_strength": 0,
+        "dispersion": 0.3377,
+        "area_cv": 0.5369,
+        "spacing_cv": 0.0127,
+        "angular_coverage": 0.5021,
+        "central_void": 0.1601
+      },
+      "indicators": {
+        "simpson_index": 0.612,
+        "far": 3.991,
+        "bcr": 0.326,
+        "espi": 1.05,
+        "tnrr": 0
+      },
+      "primary_label": "Approximate Symmetry",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-04",
+      "features": {
+        "n_components": 4,
+        "symmetry": 0.4638,
+        "axis_strength": 0.7137,
+        "orientation_consistency": 0.9999,
+        "uniformity": 0.2598,
+        "enclosure": 0.2502,
+        "cluster_strength": 0.5478,
+        "dispersion": 0.2612,
+        "area_cv": 0.8187,
+        "spacing_cv": 0.3818,
+        "angular_coverage": 0.5465,
+        "central_void": 0.3969
+      },
+      "indicators": {
+        "simpson_index": 0,
+        "far": 1.399,
+        "bcr": 0.506,
+        "espi": 0.854,
+        "tnrr": 0
+      },
+      "primary_label": "Axis-Guided Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-05",
+      "features": {
+        "n_components": 5,
+        "symmetry": 0.5549,
+        "axis_strength": 0.6654,
+        "orientation_consistency": 0.4303,
+        "uniformity": 0.1564,
+        "enclosure": 0.2528,
+        "cluster_strength": 0.0098,
+        "dispersion": 0.4675,
+        "area_cv": 0.9238,
+        "spacing_cv": 0.2258,
+        "angular_coverage": 0.6528,
+        "central_void": 0.2568
+      },
+      "indicators": {
+        "simpson_index": 0.586,
+        "far": 2.287,
+        "bcr": 0.2,
+        "espi": 0.839,
+        "tnrr": 0.909
+      },
+      "primary_label": "Centripetal Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-06",
+      "features": {
+        "n_components": 6,
+        "symmetry": 0.8385,
+        "axis_strength": 0.5442,
+        "orientation_consistency": 0.4582,
+        "uniformity": 0.0463,
+        "enclosure": 0.0399,
+        "cluster_strength": 0.0306,
+        "dispersion": 0.4515,
+        "area_cv": 1.9387,
+        "spacing_cv": 0.2017,
+        "angular_coverage": 0.6635,
+        "central_void": 0.0123
+      },
+      "indicators": {
+        "simpson_index": 0.095,
+        "far": 0.589,
+        "bcr": 0.375,
+        "espi": 3.845,
+        "tnrr": 0
+      },
+      "primary_label": "Composite/Irregular Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-07",
+      "features": {
+        "n_components": 7,
+        "symmetry": 0.3419,
+        "axis_strength": 0.4125,
+        "orientation_consistency": 0.9188,
+        "uniformity": 0.3753,
+        "enclosure": 0.3035,
+        "cluster_strength": 0.4986,
+        "dispersion": 0.4475,
+        "area_cv": 0.6277,
+        "spacing_cv": 0.161,
+        "angular_coverage": 0.6875,
+        "central_void": 0.3263
+      },
+      "indicators": {
+        "simpson_index": 0.435,
+        "far": 3.171,
+        "bcr": 0.264,
+        "espi": 0.838,
+        "tnrr": 0
+      },
+      "primary_label": "Mixed Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-08",
+      "features": {
+        "n_components": 7,
+        "symmetry": 0.7083,
+        "axis_strength": 0.5299,
+        "orientation_consistency": 0.4785,
+        "uniformity": 0.1796,
+        "enclosure": 0.187,
+        "cluster_strength": 0.6138,
+        "dispersion": 0.5102,
+        "area_cv": 0.779,
+        "spacing_cv": 0.3401,
+        "angular_coverage": 0.6401,
+        "central_void": 0.1175
+      },
+      "indicators": {
+        "simpson_index": 0.502,
+        "far": 2.729,
+        "bcr": 0.209,
+        "espi": 0.992,
+        "tnrr": 0
+      },
+      "primary_label": "Mixed Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-09",
+      "features": {
+        "n_components": 7,
+        "symmetry": 0.7384,
+        "axis_strength": 0.7403,
+        "orientation_consistency": 0.8129,
+        "uniformity": 0.0982,
+        "enclosure": 0.2329,
+        "cluster_strength": 0.4431,
+        "dispersion": 0.4197,
+        "area_cv": 1.5968,
+        "spacing_cv": 0.217,
+        "angular_coverage": 0.7061,
+        "central_void": 0.2679
+      },
+      "indicators": {
+        "simpson_index": 0.629,
+        "far": 3.627,
+        "bcr": 0.344,
+        "espi": 0.751,
+        "tnrr": 0.111
+      },
+      "primary_label": "Axis-Guided Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-10",
+      "features": {
+        "n_components": 8,
+        "symmetry": 0.7805,
+        "axis_strength": 0.4781,
+        "orientation_consistency": 0.7794,
+        "uniformity": 0.0563,
+        "enclosure": 0.1907,
+        "cluster_strength": 0.2622,
+        "dispersion": 0.4216,
+        "area_cv": 1.8805,
+        "spacing_cv": 0.4226,
+        "angular_coverage": 0.7798,
+        "central_void": 0.1624
+      },
+      "indicators": {
+        "simpson_index": 0.131,
+        "far": 0.996,
+        "bcr": 0.336,
+        "espi": 1.253,
+        "tnrr": 0
+      },
+      "primary_label": "Composite/Irregular Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-11",
+      "features": {
+        "n_components": 8,
+        "symmetry": 0.828,
+        "axis_strength": 0.851,
+        "orientation_consistency": 0.737,
+        "uniformity": 0.0808,
+        "enclosure": 0.2347,
+        "cluster_strength": 0.6263,
+        "dispersion": 0.4542,
+        "area_cv": 1.6087,
+        "spacing_cv": 0.3549,
+        "angular_coverage": 0.6118,
+        "central_void": 0.2816
+      },
+      "indicators": {
+        "simpson_index": 0.532,
+        "far": 3.247,
+        "bcr": 0.356,
+        "espi": 1.188,
+        "tnrr": 0.889
+      },
+      "primary_label": "Axis-Guided Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-12",
+      "features": {
+        "n_components": 10,
+        "symmetry": 0.511,
+        "axis_strength": 0.4841,
+        "orientation_consistency": 0.6104,
+        "uniformity": 0.1313,
+        "enclosure": 0.2231,
+        "cluster_strength": 0.635,
+        "dispersion": 0.4452,
+        "area_cv": 1.1585,
+        "spacing_cv": 0.3101,
+        "angular_coverage": 0.6389,
+        "central_void": 0.2021
+      },
+      "indicators": {
+        "simpson_index": 0.025,
+        "far": 0.798,
+        "bcr": 0.342,
+        "espi": 2.012,
+        "tnrr": 0
+      },
+      "primary_label": "Mixed Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-13",
+      "features": {
+        "n_components": 11,
+        "symmetry": 0.4807,
+        "axis_strength": 0.7699,
+        "orientation_consistency": 0.4976,
+        "uniformity": 0.0476,
+        "enclosure": 0.1975,
+        "cluster_strength": 0.4352,
+        "dispersion": 0.49,
+        "area_cv": 2.022,
+        "spacing_cv": 0.1001,
+        "angular_coverage": 0.5669,
+        "central_void": 0.2974
+      },
+      "indicators": {
+        "simpson_index": 0.076,
+        "far": 0.525,
+        "bcr": 0.227,
+        "espi": 1.149,
+        "tnrr": 0
+      },
+      "primary_label": "Axis-Guided Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-14",
+      "features": {
+        "n_components": 15,
+        "symmetry": 0.4545,
+        "axis_strength": 0.7488,
+        "orientation_consistency": 0.4651,
+        "uniformity": 0.0651,
+        "enclosure": 0.305,
+        "cluster_strength": 0.6996,
+        "dispersion": 0.4844,
+        "area_cv": 1.6114,
+        "spacing_cv": 0.2918,
+        "angular_coverage": 0.6919,
+        "central_void": 0.3586
+      },
+      "indicators": {
+        "simpson_index": 0.048,
+        "far": 1.536,
+        "bcr": 0.404,
+        "espi": 1.355,
+        "tnrr": 0.75
+      },
+      "primary_label": "Mixed Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-15",
+      "features": {
+        "n_components": 28,
+        "symmetry": 0.5215,
+        "axis_strength": 0.748,
+        "orientation_consistency": 0.2849,
+        "uniformity": 0.0206,
+        "enclosure": 0.228,
+        "cluster_strength": 0.596,
+        "dispersion": 0.5054,
+        "area_cv": 2.4043,
+        "spacing_cv": 0.2156,
+        "angular_coverage": 0.7385,
+        "central_void": 0.1621
+      },
+      "indicators": {
+        "simpson_index": 0.748,
+        "far": 2.519,
+        "bcr": 0.344,
+        "espi": 0.758,
+        "tnrr": 0.091
+      },
+      "primary_label": "Mixed Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-16",
+      "features": {
+        "n_components": 30,
+        "symmetry": 0.3923,
+        "axis_strength": 0.6049,
+        "orientation_consistency": 0.6923,
+        "uniformity": 0.066,
+        "enclosure": 0.184,
+        "cluster_strength": 0.2543,
+        "dispersion": 0.4752,
+        "area_cv": 1.7871,
+        "spacing_cv": 0.2842,
+        "angular_coverage": 0.8015,
+        "central_void": 0.0342
+      },
+      "indicators": {
+        "simpson_index": 0.069,
+        "far": 0.589,
+        "bcr": 0.278,
+        "espi": 2.998,
+        "tnrr": 0
+      },
+      "primary_label": "Axis-Guided Layout",
+      "evidence_sufficient": "Yes"
+    },
+    {
+      "sample_id": "DVR-17",
+      "features": {
+        "n_components": 99,
+        "symmetry": 0.6722,
+        "axis_strength": 0.501,
+        "orientation_consistency": 0.7585,
+        "uniformity": 0.2665,
+        "enclosure": 0.239,
+        "cluster_strength": 0.5246,
+        "dispersion": 0.6755,
+        "area_cv": 0.3258,
+        "spacing_cv": 0.8587,
+        "angular_coverage": 0.9457,
+        "central_void": 0.0511
+      },
+      "indicators": {
+        "simpson_index": 0.013,
+        "far": 0.137,
+        "bcr": 0.07,
+        "espi": 0.937,
+        "tnrr": 0
+      },
+      "primary_label": "Centripetal Layout",
+      "evidence_sufficient": "Yes"
+    }
+  ]
+}
