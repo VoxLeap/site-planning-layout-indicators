@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the article if you use these methods or the study results."
 title: "Site Planning Layout Indicators (SPLI) research code"
 type: software
-version: 1.1.0
+version: 1.1.1
 license-url: "https://github.com/VoxLeap/site-planning-layout-indicators/blob/main/LICENSE"
 repository-code: "https://github.com/VoxLeap/site-planning-layout-indicators"
 authors:
